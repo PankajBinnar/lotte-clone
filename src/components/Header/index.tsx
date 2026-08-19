@@ -14,7 +14,7 @@ export const Header: React.FC = () => {
 
       {/* Center Logo */}
       <div className="flex-1 flex justify-center pointer-events-auto">
-        <Link href="#lotte" className="group flex items-center justify-center" aria-label="LOTTE Home">
+        <Link href="/" className="group flex items-center justify-center" aria-label="LOTTE Home">
           {/* LOTTE Red Circular Badge Logo */}
           <svg
             width="44"

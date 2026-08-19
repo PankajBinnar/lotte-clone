@@ -124,7 +124,21 @@ export const BUSINESS_SECTIONS_DATA: SectionItem[] = [
     isBusinessPage: true,
     rightPanelText: "Retail",
     rightPanelLink: "/#business",
-    icons: [{ label: "", iconName: "biz-retail" }]
+    icons: [{ label: "", iconName: "biz-retail" }],
+    sidebarMenu: [
+      { label: "LOTTE Department Store", bgImage: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Mart", bgImage: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Super", bgImage: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1920&auto=format&fit=crop" },
+      { label: "Korea Seven", bgImage: "https://images.unsplash.com/photo-1555529733-0e67056058e1?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Hi-Mart", bgImage: "https://images.unsplash.com/photo-1550009158-9ebf69173e03?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Home Shopping", bgImage: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE e-commerce", bgImage: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Members", bgImage: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE CULTUREWORKS", bgImage: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1920&auto=format&fit=crop" },
+      { label: "FRL Korea", bgImage: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1920&auto=format&fit=crop" },
+      { label: "Lotte GFR", bgImage: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1920&auto=format&fit=crop" },
+      { label: "Korea STL", bgImage: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1920&auto=format&fit=crop" }
+    ]
   },
   {
     id: "chemical",
@@ -134,9 +148,23 @@ export const BUSINESS_SECTIONS_DATA: SectionItem[] = [
     bgImage: "/images/chemical.gif",
     hasScrollIndicator: true,
     isBusinessPage: true,
-    rightPanelText: "Chemical/Construction/Manufacturing",
+    rightPanelText: "Chemical/Construction\n/Manufacturing",
     rightPanelLink: "/#business",
-    icons: [{ label: "", iconName: "biz-chemical" }]
+    icons: [{ label: "", iconName: "biz-chemical" }],
+    sidebarMenu: [
+      { label: "LOTTE Chemical", bgImage: "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE INEOS Chemical", bgImage: "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?q=80&w=1920&auto=format&fit=crop" },
+      { label: "CANON KOREA INC.", bgImage: "https://images.unsplash.com/photo-1516961642265-531546e84af2?q=80&w=1920&auto=format&fit=crop" },
+      { label: "KP ChemTech", bgImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1920&auto=format&fit=crop" },
+      { label: "Korea FUJIFILM", bgImage: "https://images.unsplash.com/photo-1616423640778-28d1b53229bd?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Energymaterials", bgImage: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE MCC", bgImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE E&C", bgImage: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE CM Business Division", bgImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Biologics", bgImage: "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Aluminum", bgImage: "https://images.unsplash.com/photo-1611077544837-77443834a3eb?q=80&w=1920&auto=format&fit=crop" },
+      { label: "LOTTE Fine Chemical", bgImage: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1920&auto=format&fit=crop" }
+    ]
   },
   {
     id: "tourism",

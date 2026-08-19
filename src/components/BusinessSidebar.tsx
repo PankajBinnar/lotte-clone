@@ -79,14 +79,19 @@ export const BusinessSidebar: React.FC<BusinessSidebarProps> = ({
           <X className="w-8 h-8 md:w-9 md:h-9 stroke-[1.5] transition-transform duration-500 group-hover:rotate-90" />
         </button>
 
-        {/* Menu Items List - Fills entire height */}
-        <div className="relative z-10 flex flex-col w-full h-full pt-20">
+        {/* Menu Items List - Scrollable */}
+        <div 
+          className="relative z-10 flex flex-col w-full h-full pt-24 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:-none] [scrollbar-width:none]"
+          data-lenis-prevent="true"
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+        >
           {menuItems.map((item, idx) => (
             <div
               key={idx}
               onMouseEnter={() => setHoveredIndex(idx)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`group relative flex-1 flex items-center px-8 md:px-12 border-b border-white/10 cursor-pointer overflow-hidden transition-all duration-500 ease-out transform ${
+              className={`group relative flex-shrink-0 h-[90px] md:h-[110px] flex items-center px-8 md:px-12 border-b border-white/10 cursor-pointer overflow-hidden transition-all duration-500 ease-out transform ${
                 isOpen ? "translate-x-0 opacity-100" : "translate-x-12 opacity-0"
               }`}
               style={{
