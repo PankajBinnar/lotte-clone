@@ -2,6 +2,7 @@ export interface SectionIcon {
   label: string;
   subLabel?: string;
   iconName: string;
+  link?: string;
 }
 
 export interface SectionItem {
@@ -33,9 +34,9 @@ export const SECTIONS_DATA: SectionItem[] = [
     bgVideo: "/videos/251215082958122.mp4",
     hasScrollIndicator: true,
     icons: [
-      { label: "CSV", iconName: "csv-heart" },
-      { label: "Business", iconName: "business-globe" },
-      { label: "About LOTTE", iconName: "about-map" }
+      { label: "CSV", iconName: "csv-heart", link: "/#csv" },
+      { label: "Business", iconName: "business-globe", link: "/#business" },
+      { label: "About LOTTE", iconName: "about-map", link: "/#about" }
     ]
   },
   {
@@ -46,7 +47,7 @@ export const SECTIONS_DATA: SectionItem[] = [
     bgImage: "/images/csv.gif",
     hasScrollIndicator: true,
     icons: [
-      { label: "Infants ·", subLabel: "Toddlers", iconName: "csv-infants" },
+      { label: "Infants ·", subLabel: "Toddlers", iconName: "csv-infants", link: "/csv" },
       { label: "Children ·", subLabel: "Adolescents", iconName: "csv-children" },
       { label: "Youth", iconName: "csv-youth" },
       { label: "A middle", subLabel: "aged man", iconName: "csv-adults" },

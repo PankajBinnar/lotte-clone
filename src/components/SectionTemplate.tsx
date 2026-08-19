@@ -8,6 +8,7 @@ import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLenis } from "@/components/LenisProvider";
 
 interface SectionTemplateProps {
   section: SectionItem;
@@ -20,6 +21,20 @@ export const SectionTemplate: React.FC<SectionTemplateProps> = ({ section, index
   const contentRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const lenis = useLenis();
+
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, linkPath: string) => {
+    if (linkPath.startsWith("/#")) {
+      e.preventDefault();
+      const targetId = linkPath.replace("/#", "#");
+      if (lenis) {
+        lenis.scrollTo(targetId, { offset: 0 });
+      } else {
+        const targetElement = document.querySelector(targetId);
+        targetElement?.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -161,8 +176,8 @@ export const SectionTemplate: React.FC<SectionTemplateProps> = ({ section, index
 
                   if (isHeroIcons) {
                     // Rotated Diamond Shape style for Hero Section
-                    return (
-                      <div key={idx} className="flex flex-col items-center group cursor-pointer">
+                    const innerContent = (
+                      <>
                         <div className="relative flex h-16 w-16 items-center justify-center transform rotate-45 border border-white/20 bg-white/5 transition-all duration-300 group-hover:border-white group-hover:bg-white/10 group-hover:scale-105 rounded-[12px]">
                           <div className="transform -rotate-45 text-white/90 group-hover:text-white transition-colors duration-300">
                             <CustomIcon name={item.iconName} size={28} />
@@ -171,13 +186,32 @@ export const SectionTemplate: React.FC<SectionTemplateProps> = ({ section, index
                         <span className="mt-4 text-xs font-semibold tracking-wider text-white/80 group-hover:text-white transition-colors duration-300">
                           {item.label}
                         </span>
+                      </>
+                    );
+                    
+                    if (item.link) {
+                      return (
+                        <Link 
+                          href={item.link} 
+                          key={idx} 
+                          className="flex flex-col items-center group cursor-pointer"
+                          onClick={(e) => handleSmoothScroll(e, item.link!)}
+                        >
+                          {innerContent}
+                        </Link>
+                      );
+                    }
+                    
+                    return (
+                      <div key={idx} className="flex flex-col items-center group cursor-pointer">
+                        {innerContent}
                       </div>
                     );
                   }
 
                   // Normal clean Line-Art icons for other sections
-                  return (
-                    <div key={idx} className="flex flex-col items-center group cursor-pointer">
+                  const normalContent = (
+                    <>
                       <div className="text-white/80 group-hover:text-white group-hover:scale-110 transform transition-all duration-300 mb-3">
                         <CustomIcon name={item.iconName} size={40} />
                       </div>
@@ -185,6 +219,25 @@ export const SectionTemplate: React.FC<SectionTemplateProps> = ({ section, index
                         <div>{item.label}</div>
                         {item.subLabel && <div className="mt-0.5">{item.subLabel}</div>}
                       </div>
+                    </>
+                  );
+
+                  if (item.link) {
+                    return (
+                      <Link 
+                        href={item.link} 
+                        key={idx} 
+                        className="flex flex-col items-center group cursor-pointer"
+                        onClick={(e) => handleSmoothScroll(e, item.link!)}
+                      >
+                        {normalContent}
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <div key={idx} className="flex flex-col items-center group cursor-pointer">
+                      {normalContent}
                     </div>
                   );
                 })}
