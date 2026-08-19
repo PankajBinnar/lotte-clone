@@ -11,12 +11,14 @@ interface SectionNavigationProps {
   activeSection: string;
   setActiveSection: (id: string) => void;
   sections?: typeof SECTIONS_DATA;
+  hideNav?: boolean;
 }
 
 export const SectionNavigation: React.FC<SectionNavigationProps> = ({
   activeSection,
   setActiveSection,
   sections = SECTIONS_DATA,
+  hideNav = false,
 }) => {
   const lenis = useLenis();
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
@@ -34,6 +36,8 @@ export const SectionNavigation: React.FC<SectionNavigationProps> = ({
       });
     } else if (element) {
       element.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = `/#${id}`;
     }
   };
 
@@ -71,41 +75,43 @@ export const SectionNavigation: React.FC<SectionNavigationProps> = ({
         </button>
 
         {/* Vertical Navigation Items */}
-        <div className="relative mt-24 flex flex-col items-start gap-[64px] pointer-events-auto w-screen">
-          {sections.map((section, idx) => {
-            const isActive = activeSection === section.id;
-            const isHovered = hoveredSection === section.id;
-            const showText = isActive || isHovered;
+        {!hideNav && (
+          <div className="relative mt-24 flex flex-col items-start gap-[64px] pointer-events-auto w-screen">
+            {sections.map((section, idx) => {
+              const isActive = activeSection === section.id;
+              const isHovered = hoveredSection === section.id;
+              const showText = isActive || isHovered;
 
-            return (
-              <div
-                key={section.id}
-                className="relative flex items-center h-[14px] w-full cursor-pointer"
-                onMouseEnter={() => setHoveredSection(section.id)}
-                onMouseLeave={() => setHoveredSection(null)}
-                onClick={() => handleScrollTo(section.id)}
-              >
-                {/* Horizontal active indicator line */}
-                {isActive && (
-                  <div
-                    className="absolute left-0 h-[1px] bg-white/40 animate-line-slide w-10 md:w-[120px] xl:w-[180px]"
-                  />
-                )}
-
-                {/* Vertical alignment content container */}
-                <div className="pl-10 md:pl-[120px] xl:pl-[180px] flex items-center h-full">
-                  {showText ? (
-                    <span className="text-[12px] md:text-[13px] font-light tracking-[0.2em] text-white uppercase transition-all duration-300 whitespace-nowrap leading-none">
-                      {section.label}
-                    </span>
-                  ) : (
-                    <div className="h-3.5 w-3.5 rounded-full bg-[#E30613] transition-all duration-300 hover:scale-110" />
+              return (
+                <div
+                  key={section.id}
+                  className="relative flex items-center h-[14px] w-full cursor-pointer"
+                  onMouseEnter={() => setHoveredSection(section.id)}
+                  onMouseLeave={() => setHoveredSection(null)}
+                  onClick={() => handleScrollTo(section.id)}
+                >
+                  {/* Horizontal active indicator line */}
+                  {isActive && (
+                    <div
+                      className="absolute left-0 h-[1px] bg-white/40 animate-line-slide w-10 md:w-[120px] xl:w-[180px]"
+                    />
                   )}
+
+                  {/* Vertical alignment content container */}
+                  <div className="pl-10 md:pl-[120px] xl:pl-[180px] flex items-center h-full">
+                    {showText ? (
+                      <span className="text-[12px] md:text-[13px] font-light tracking-[0.2em] text-white uppercase transition-all duration-300 whitespace-nowrap leading-none">
+                        {section.label}
+                      </span>
+                    ) : (
+                      <div className="h-3.5 w-3.5 rounded-full bg-[#E30613] transition-all duration-300 hover:scale-110" />
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Dimmed Dark Backdrop on the Right */}

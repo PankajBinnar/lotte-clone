@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { Footer } from "@/components/Footer";
 import { useLenis } from "@/components/LenisProvider";
 import { CustomIcon } from "@/components/CustomIcons";
+import { SectionNavigation } from "@/components/SectionNavigation";
 import { Building2, Heart } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -31,7 +32,7 @@ export const CsvContent: React.FC = () => {
             opacity: 1,
             y: 0,
             duration: 1,
-            ease: "power3.out",
+            ease: "power2.out",
             scrollTrigger: {
               trigger: element,
               start: "top 85%",
@@ -53,6 +54,7 @@ export const CsvContent: React.FC = () => {
 
   return (
     <div ref={topRef} className="relative bg-white min-h-screen text-[#333]">
+      <SectionNavigation hideNav={true} activeSection="" setActiveSection={() => {}} />
       
       {/* 1. Hero Banner */}
       <section className="relative h-[80vh] md:h-screen w-full flex flex-col items-center justify-center overflow-hidden">
